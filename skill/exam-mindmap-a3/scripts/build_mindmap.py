@@ -239,7 +239,7 @@ def tokenize_for_wrap(text, max_w_mm, font_size_mm, bold):
                     raw.append(cand)
                     i = close + 1
                     continue
-        # 2. 含连接号 — 的连续流型/物相组合链整体（如 泡流—环状流、气—稠油—水，绝不拆在 — 处）
+        # 2. 含连接号 — 的连续复合词/并列组合链整体（如 输入—输出、定性—定量分析，绝不拆在 — 处）
         m_dash = re.match(r'[\u4e00-\u9fffA-Za-z0-9]{1,6}(?:—[\u4e00-\u9fffA-Za-z0-9]{1,6})+', text[i:])
         if m_dash:
             cand = m_dash.group(0)
